@@ -1,0 +1,13 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; background: #f5f7fb; color: #1d2433; line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
+.site-header { background: #1d4ed8; color: #fff; padding: 1rem 2rem; }
+.logo { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.25rem; }
+main { flex: 1; padding: 2rem; max-width: 1100px; width: 100%; margin: 0 auto; }
+.hero { text-align: center; margin-bottom: 2.5rem; }
+.hero h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+.tool-card { background: #fff; border-radius: 12px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.tool-card h2 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+.tool-card p { color: #5b6478; margin-bottom: 1rem; }
+.badge { display: inline-block; font-size: 0.8rem; background: #e0e7ff; color: #1d4ed8; padding: 0.25rem 0.6rem; border-radius: 999px; }
+.site-footer { text-align: center; padding: 1.5rem; color: #5b6478; font-size: 0.9rem; }
