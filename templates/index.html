@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Everyday tools, all in one place</h1>
+  <p>Convert, compress, and download files in a few clicks.</p>
+</section>
+
+<section class="tool-grid">
+  {% for tool in tools %}
+  <article class="tool-card">
+    <h2>{{ tool.name }}</h2>
+    <p>{{ tool.desc }}</p>
+    <span class="badge">{{ tool.status }}</span>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

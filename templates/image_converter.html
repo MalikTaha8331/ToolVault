@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Image Converter | Daily Tools{% endblock %}
+{% block content %}
+<section class="tool-page">
+  <h1>Image Converter</h1>
+  <p class="tool-intro">Convert images to JPG, PNG, WEBP, BMP, or GIF. Files up to 20 MB.{% if heic %} HEIC photos from iPhones are supported.{% endif %}</p>
+
+  {% with messages = get_flashed_messages() %}
+    {% for message in messages %}
+      <div class="alert">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <form class="tool-form" method="post" action="{{ url_for('image_converter_convert') }}" enctype="multipart/form-data">
+    <label class="field">
+      <span>Choose image</span>
+      <input type="file" name="image" accept="image/*,.heic,.heif" required>
+    </label>
+
+    <label class="field">
+      <span>Convert to</span>
+      <select name="format">
+        {% for key in formats %}
+        <option value="{{ key }}">{{ key|upper }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Quality (for JPG and WEBP): <output id="qualityValue">85</output></span>
+      <input type="range" name="quality" min="1" max="100" value="85"
+             oninput="document.getElementById('qualityValue').textContent = this.value">
+    </label>
+
+    <button type="submit" class="btn">Convert and download</button>
+  </form>
+</section>
+{% endblock %}
